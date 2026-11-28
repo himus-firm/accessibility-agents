@@ -41,7 +41,7 @@ jobs:
 
   walltime:
     name: File tools (walltime)
-    runs-on: codspeed-macro
+    runs-on: codspeed-macro-x64-ryzen-9950x-ubuntu-24-04
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
