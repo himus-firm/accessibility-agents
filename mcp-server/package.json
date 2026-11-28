@@ -47,6 +47,9 @@
     "dev": "node --watch server.js",
     "start:stdio": "node stdio.js",
     "test": "node --test server-core.test.js mcp-conformance.test.js",
+    "bench": "vitest bench --run",
+    "bench:scanners": "vitest bench --run bench/scanners.bench.js",
+    "bench:files": "vitest bench --run bench/file-tools.bench.js",
     "prepublishOnly": "npm test"
   },
   "//overrides": "Transitive dependencies pinned to their first patched release. Each is within the range its parent asks for, so this raises a floor rather than forcing an incompatible version. Remove an entry once the parent ships a range that cannot resolve below it.",
@@ -57,11 +60,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@codspeed/vitest-plugin": "^6.1.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "esbuild": "^0.28.2",
     "express": "^5.3.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.64.1",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "publishConfig": {
