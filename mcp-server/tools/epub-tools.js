@@ -125,7 +125,7 @@ async function loadEpubConfig(filePath) {
 // EPUB scanner
 // ---------------------------------------------------------------------------
 
-function scanEpub(buf, config) {
+export function scanEpub(buf, config) {
   let entries;
   try {
     entries = readZipEntries(buf);

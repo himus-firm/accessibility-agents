@@ -457,7 +457,7 @@ function parsePdfBasics(buf) {
 // PDF scanning rules
 // ---------------------------------------------------------------------------
 
-function scanPdf(buf, config) {
+export function scanPdf(buf, config) {
   const info = parsePdfBasics(buf);
   const findings = [];
   const disabled = new Set(config.disabledRules || []);
@@ -507,7 +507,7 @@ function scanPdf(buf, config) {
 // Office document scanning
 // ---------------------------------------------------------------------------
 
-function scanOfficeDocument(buf, ext, config) {
+export function scanOfficeDocument(buf, ext, config) {
   let entries;
   try {
     entries = readZipEntries(buf);

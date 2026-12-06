@@ -115,6 +115,12 @@ because a plugin install has no `node_modules`. If you edit anything under
 `mcp-server/dist/stdio.mjs` with your change. The `bundle` gate in
 `npm run verify` fails if the committed bundle differs from a fresh build.
 
+The scanners have performance benchmarks in `mcp-server/bench/`. Run them with
+`npm run bench --prefix mcp-server`. On every pull request,
+[CodSpeed](https://codspeed.io) runs them and reports any benchmark that got
+faster or slower: the in-memory scanners (`npm run bench:scanners`) under CPU
+simulation, and the tools that read a file (`npm run bench:files`) in walltime.
+
 ### Where things went
 
 Before 7.0 every agent existed in six per-client copies. They are gone, and

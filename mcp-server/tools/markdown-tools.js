@@ -32,7 +32,7 @@ const AMBIGUOUS_LINK_PATTERNS = [
   /^details$/i,
 ];
 
-function scanMarkdown(text, config) {
+export function scanMarkdown(text, config) {
   const disabled = new Set(config.disabledRules || []);
   const severityFilter = new Set(config.severityFilter || ["error", "warning", "tip"]);
   const findings = [];

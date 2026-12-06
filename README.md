@@ -1,5 +1,7 @@
 # Accessibility Agents
 
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/himus-firm/accessibility-agents?utm_source=badge)
+
 WCAG 2.2 AA enforcement for agentic coding, as a set of Agent Skills. One
 package, read natively by Claude Code, Codex, GitHub Copilot, Gemini CLI,
 Antigravity and ChatGPT, with no per-client copies.

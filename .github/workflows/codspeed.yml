@@ -1,0 +1,63 @@
+name: CodSpeed
+
+# Performance benchmarks for the MCP server, reported on every pull request by
+# CodSpeed. The scanners run with all input in memory under CPU simulation; the
+# tools that read files run end to end in walltime on a CodSpeed macro runner,
+# because most of their time outside the scanner is file system work.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  simulation:
+    name: Scanners (CPU simulation)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install the MCP server dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: mcp-server
+
+      - name: Run the benchmarks
+        uses: CodSpeedHQ/action@v5
+        with:
+          mode: simulation
+          working-directory: mcp-server
+          run: npm run bench:scanners
+
+  walltime:
+    name: File tools (walltime)
+    runs-on: codspeed-macro-x64-ryzen-9950x-ubuntu-24-04
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install the MCP server dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: mcp-server
+
+      - name: Run the benchmarks
+        uses: CodSpeedHQ/action@v5
+        with:
+          mode: walltime
+          working-directory: mcp-server
+          run: npm run bench:files
